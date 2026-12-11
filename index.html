@@ -776,6 +776,7 @@ figure.nolab .labs{display:none}
 .lks-code button{border:0;border-radius:10px;padding:0 16px;background:var(--shu);color:var(--page);font:inherit;font-weight:700;cursor:pointer}.lks-code button:disabled{opacity:.6}
 .lks-err{min-height:1.4em;margin:6px 0 0;font-size:13px;color:var(--accent)}
 .bkupd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:#1F2B45;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:7px 14px;border-radius:999px}
+.bkupd button{margin-left:8px;border:0;border-radius:999px;background:#fff;color:#1F2B45;font:600 12.5px/1 system-ui,sans-serif;padding:5px 10px;cursor:pointer}
 .lks-ok{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lks-buy{background:#C9D3E6;color:#1E3054}}
 :root[data-theme="dark"] .lks-buy{background:#C9D3E6;color:#1E3054}
@@ -2441,7 +2442,7 @@ function openBook(html){if(navigator.serviceWorker&&navigator.serviceWorker.cont
 document.addEventListener("submit",async e=>{const f=e.target.closest("[data-unlock]");if(!f)return;e.preventDefault();const b=f.querySelector("button"),er=f.querySelector(".lks-err");b.disabled=true;b.textContent="正在解锁…";er.textContent="";
   try{const h=await bookUnlock(f.querySelector("input").value);er.textContent="已解锁，正在打开完整版…";openBook(h)}catch(x){er.textContent=x.message||"解锁失败，请联网后再试";b.disabled=false;b.textContent="解锁"}});
 if(SMP&&SMP.lock){(async()=>{let c=null;try{c=localStorage.getItem(CFG.id+"-code")}catch(_){}if(!c)return;try{const h=await caches.open(CFG.id+"-book").then(x=>x.match("book.html"));if(h){location.replace("book.html");return}openBook(await bookUnlock(c))}catch(_){}})()}
-if(CFG.lockv){addEventListener("load",()=>setTimeout(async()=>{try{let c=localStorage.getItem(CFG.id+"-code");if(!c)return;const K=await (await fetch("keys.json",{cache:"no-cache"})).json();if(K.v===CFG.lockv)return;await bookUnlock(c,true);const t=document.createElement("div");t.className="bkupd";t.textContent="完整版有更新，下次打开时生效";document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}catch(_){}},4000))}
+if(CFG.lockv){addEventListener("load",()=>setTimeout(async()=>{try{let c=localStorage.getItem(CFG.id+"-code");if(!c)return;const K=await (await fetch("keys.json",{cache:"no-cache"})).json();if(K.v===CFG.lockv)return;await bookUnlock(c,true);const t=document.createElement("div");t.className="bkupd";t.innerHTML='完整版已更新 <button type="button">立即刷新</button>';t.querySelector("button").onclick=()=>location.reload();document.body.appendChild(t);setTimeout(()=>t.remove(),20000)}catch(_){}},1500))}
 /* ---------- search ---------- */
 const q=$("#q"),res=$("#results");let hits=[],sel=0;
 function norm(s){return String(s||"").toLowerCase().replace(/[·・\s]/g,"")}
@@ -2590,6 +2591,6 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-dp]");if(
    if(still>=24||tries>200){if(!done){t.textContent="离线内容未能全部下载，联网时可正常使用";t.hidden=false;hide(5000)}return}
    if(!done&&tries>1){t.hidden=false;t.style.opacity=1;t.textContent="正在下载离线内容 "+Math.min(n,N)+" / "+N+"，请保持联网…"}
    setTimeout(ck,2500)}catch(e){t.hidden=true}};setTimeout(ck,1500)}).catch(()=>{});
- const CACHEV="7651e9057b";})}</script>
+ const CACHEV="afba4197ad";})}</script>
 </body>
 </html>
